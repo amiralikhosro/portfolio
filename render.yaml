@@ -1,0 +1,12 @@
+# Free Render Static Site for the portfolio
+services:
+  - type: web
+    name: ali-portfolio
+    runtime: static
+    plan: free
+    buildCommand: ""
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

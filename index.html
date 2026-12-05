@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Khosrojerdi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..800,0..100,0..1&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a playful personal site for a full-stack developer, warm and confident
+   IDEA a toy production line: every product goes sketch, front end, back end, tests, release
+   PICTURE the line itself, five drawn stations, a striped belt and a product box riding it
+   COLOUR his resume green as the field, mint support, coral for the moving product; white panels
+   TYPE Fraunces (soft, wonky) for display + Source Sans 3 for text, as on his resume
+   LAYOUT laptop: name across the top, the line full width beneath; phone: stations stack as a list that lights up in turn */
+:root{color-scheme:light dark;--bg:light-dark(#f5faf7,#0b1d19);--ink:light-dark(#10231f,#e6f2ee);--muted:light-dark(#4a5f59,#a3bab3);--field:light-dark(#1b5e54,#0f3a33);--mint:light-dark(#d5eee4,#173a32);--paper:light-dark(#ffffff,#12302a);--line:light-dark(#cde0d8,#26493f);--bar:light-dark(#1b5e54,#4cb89f);--card:light-dark(#ffffff,#eef6f2);--art:light-dark(#d5eee4,#cfe7dd);--coral:#ff6f59;--coral-ink:light-dark(#c2412f,#ff8a77);--sun:#ffd166}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:620;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:24px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:var(--field);color:#fff;border-bottom:1px solid #ffffff22}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.mark{font-family:Fraunces,serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark i{width:16px;height:16px;border-radius:4px;background:var(--coral);display:inline-block;transform:rotate(-8deg)}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:16px}
+.nav nav a:hover,.nav nav a:focus-visible{background:#ffffff1f;outline:none}
+
+/* hero */
+.hero{background:var(--field);color:#fff}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.hero h1{font-size:clamp(48px,8.4vw,104px);line-height:.95}
+.hero .role{margin-top:14px;font-size:21px;font-weight:600;color:#bdeedd}
+.hero .lede{font-size:19px;line-height:1.5;color:#eaf7f2;max-width:34em}
+.hero .lede strong{color:#fff}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{font:600 16px/1 "Source Sans 3",sans-serif;padding:14px 18px;border-radius:10px;border:2px solid transparent;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.btn.hot{background:var(--coral);color:#2a0d07}
+.btn.hot:hover{background:#ff8670}
+.btn.ghost{background:transparent;color:#fff;border-color:#ffffff66}
+.btn.ghost:hover{border-color:#fff}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* the production line */
+.line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:14px;position:relative}
+.draw{grid-row:1;grid-column:var(--i);background:var(--card);color:#10231f;border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;border:3px solid transparent;box-shadow:0 6px 0 #00000033;animation:lit 10s infinite;animation-delay:calc((var(--i) - 1) * 2s)}
+.draw svg{width:82%;height:82%}
+.cap{grid-row:3;grid-column:var(--i);padding-top:14px}
+.cap h3{font-size:22px;color:#fff;display:flex;align-items:baseline;gap:8px}
+.cap h3 span{font:700 14px "Source Sans 3",sans-serif;color:var(--field);background:#bdeedd;border-radius:999px;padding:1px 8px}
+.cap p{color:#d8efe7;font-size:16px;margin-top:6px}
+.belt{grid-row:2;grid-column:1/-1;height:26px;margin-top:14px;border-radius:13px;background:repeating-linear-gradient(90deg,#0b2b26 0 22px,#174a42 22px 44px);box-shadow:inset 0 3px 0 #00000055,0 2px 0 #ffffff22;position:relative;animation:roll 1.2s linear infinite}
+.box{position:absolute;top:-22px;left:10%;width:34px;height:30px;margin-left:-17px;border-radius:6px;background:var(--coral);box-shadow:inset -6px -6px 0 #d94e3a,0 4px 0 #00000040;animation:ride 10s infinite}
+.box::after{content:"";position:absolute;left:14px;top:0;bottom:0;width:6px;background:var(--sun)}
+@keyframes roll{to{background-position:44px 0}}
+@keyframes ride{0%,14%{left:10%}20%,34%{left:30%}40%,54%{left:50%}60%,74%{left:70%}80%,90%{left:90%;transform:none;opacity:1}97%{left:90%;transform:translateY(-120px) rotate(18deg);opacity:0}100%{left:10%;opacity:0}}
+@keyframes lit{0%,17%{border-color:var(--coral);transform:translateY(-6px)}21%,100%{border-color:transparent;transform:none}}
+.counter{margin-top:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:#d8efe7;font-size:16px}
+.counter b{font-family:Fraunces,serif;font-size:26px;color:#fff;font-variant-numeric:tabular-nums}
+
+/* sections */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:32px}
+.head p{max-width:34em;color:var(--muted)}
+
+/* projects */
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:rotate(-1deg) translateY(-4px)}
+.art{background:var(--art);aspect-ratio:16/10;display:grid;place-items:center}
+.art svg{width:100%;height:100%}
+.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kind{color:var(--coral-ink);font-weight:700;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chips span{font-size:14px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--mint);color:var(--ink)}
+
+/* timeline */
+.tl{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px clamp(14px,3vw,28px)}
+.years{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;margin-bottom:6px}
+.ticks{position:relative;height:22px;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.row .who b{display:block;font-size:17px}
+.row .who small{color:var(--muted);font-size:14px}
+.track{position:relative;height:30px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/calc(100% / var(--n,12)) 100% repeat-x}
+.bar{position:absolute;top:4px;bottom:4px;border-radius:8px;background:var(--bar);display:flex;align-items:center;padding:0 10px;color:light-dark(#fff,#06231d);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
+.bar.free{background:var(--coral);color:#2a0d07}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.note h3{font-size:21px;margin-bottom:8px}
+.note ul{margin:0;padding-left:18px}
+.note li{margin-bottom:6px}
+.note li::marker{color:var(--coral)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.skills h3{font-size:21px;margin-bottom:10px}
+.skills .chips span{background:var(--paper);border:1px solid var(--line)}
+
+/* contact */
+.contact{background:var(--field);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{font-size:clamp(36px,5.4vw,64px)}
+.contact p{color:#d8efe7;margin-top:12px;font-size:18px}
+.facts{background:#ffffff14;border:1px solid #ffffff2e;border-radius:18px;padding:8px 22px}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #ffffff22;flex-wrap:wrap}
+.facts div:first-child{border-top:0}
+.facts span{color:#bdeedd}
+.facts a,.facts b{color:#fff;font-weight:600;overflow-wrap:anywhere}
+.toast{min-height:24px;margin-top:10px;color:var(--sun);font-weight:600}
+footer{background:var(--field);color:#bdeedd;border-top:1px solid #ffffff22;font-size:15px}
+footer .wrap{padding:18px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* stack quest */
+.quest-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:18px}
+.meter{height:14px;border-radius:7px;background:var(--mint);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:0;background:var(--coral);border-radius:7px;transition:width .4s}
+.quest-bar b{font-family:Fraunces,serif;font-size:22px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;border:1px dashed var(--line);color:var(--muted);font-weight:600;font-size:15px}
+.badge svg{width:28px;height:28px;flex:none}
+.badge.on{border:1px solid var(--coral);color:var(--ink);background:color-mix(in srgb,var(--coral) 12%,transparent)}
+.badge:not(.on) svg{filter:grayscale(1);opacity:.45}
+.pickers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 24px;margin-bottom:18px}
+.pickers p{font-weight:700;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
+.seg button:focus-visible,.tcard:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.party{min-height:26px;margin:-6px 0 16px;color:var(--muted)}
+.party b{color:var(--ink)}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.tcard{position:relative;text-align:left;font:inherit;color:inherit;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px 16px 14px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .15s,opacity .2s,border-color .2s}
+.tcard:hover{transform:translateY(-3px)}
+.tcard.dim{opacity:.28}
+.tcard.pick{border-color:var(--coral)}
+.tcard[hidden]{display:none}
+.tcard .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tcard h3{font-size:22px}
+.rar{font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.r1{background:var(--mint);color:var(--ink)}
+.r2{background:#cfe3ff;color:#123a73}
+.r3{background:#ffe2a8;color:#5c3a00}
+.r4{background:var(--coral);color:#2a0d07}
+.lv{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);font-weight:600}
+.lv .meter{flex:1;margin:0;height:10px}
+.lv .meter i{background:var(--bar)}
+.tcard dl{margin:0;display:grid;gap:4px;font-size:15px;line-height:1.4}
+.tcard dt{font-weight:700;color:var(--coral-ink);font-size:13px}
+.tcard dd{margin:0}
+.seen{font-size:13px;color:var(--muted);padding-right:84px}
+.stamp{position:absolute;right:12px;bottom:12px;transform:rotate(-12deg);border:2px solid var(--coral);color:var(--coral-ink);font:800 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:6px;opacity:0;transition:opacity .2s;background:var(--paper)}
+.tcard.seen-it .stamp{opacity:1}
+
+/* game */
+.arcade{background:var(--field);color:#fff}
+.cab{background:#0b2621;border-radius:22px;padding:14px;box-shadow:0 10px 0 #06180f, inset 0 0 0 2px #ffffff1a}
+.hud{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:4px 6px 12px;font-weight:600;color:#bdeedd}
+.hud b{color:#fff;font-family:Fraunces,serif;font-size:22px;font-variant-numeric:tabular-nums;margin-left:4px}
+.lives{display:inline-flex;gap:4px;vertical-align:middle;margin-left:6px}
+.lives i{width:14px;height:14px;border-radius:50%;background:var(--coral);display:inline-block}
+.lives i.off{background:#ffffff26}
+.charge{display:inline-block;width:90px;height:10px;border-radius:5px;background:#ffffff1f;overflow:hidden;vertical-align:middle;margin-left:6px}
+.charge i{display:block;height:100%;width:0;background:var(--sun);transition:width .2s}
+.screen{position:relative;border-radius:14px;overflow:hidden;height:clamp(320px,44vw,440px);background:#123a33;touch-action:manipulation}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#0b262155;text-align:center}
+.overlay[hidden]{display:none}
+.overlay .panel{background:#fff;color:#10231f;border-radius:16px;padding:20px 22px;max-width:420px;box-shadow:0 8px 0 #00000040}
+.overlay h3{font-size:30px;margin-bottom:6px}
+.overlay p{font-size:16px;color:#3a4d48;margin-bottom:14px}
+.overlay .btn{justify-content:center}
+.pad{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 6px 2px}
+.pad .btn:disabled{opacity:.45;cursor:not-allowed}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.howto div{background:#ffffff12;border:1px solid #ffffff26;border-radius:14px;padding:14px 16px;color:#d8efe7}
+.howto b{display:block;color:#fff;font-family:Fraunces,serif;font-size:20px;margin-bottom:4px}
+.arcade .head p{color:#d8efe7}
+@media (max-width:700px){.pickers,.howto{grid-template-columns:minmax(0,1fr)}.quest-bar{grid-template-columns:minmax(0,1fr)}.nav{position:static}.nav nav{flex-wrap:nowrap;overflow-x:auto;width:100%}.nav nav a{flex:none}html{scroll-padding-top:0}}
+
+@media (max-width:900px){
+.hero-top,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+.work,.notes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:700px){
+.line{grid-template-columns:104px minmax(0,1fr);column-gap:16px;row-gap:14px}
+.draw{grid-column:1;grid-row:var(--i)}
+.cap{grid-column:2;grid-row:var(--i);padding-top:4px;align-self:center}
+.belt{display:none}
+}
+@media (max-width:600px){
+.work,.notes,.skills{grid-template-columns:minmax(0,1fr)}
+.years,.row{grid-template-columns:96px minmax(0,1fr)}
+.row .who small{display:none}
+.bar{font-size:0;padding:0}
+.ticks span:nth-child(even){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+.draw,.belt,.box{animation:none}
+.box{display:none}
+.card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top"><i></i>Ali Khosrojerdi</a>
+    <nav aria-label="Sections">
+      <a href="#line">How I build</a>
+      <a href="#work">Work</a>
+      <a href="#path">Path</a>
+      <a href="#stack">Stack</a>
+      <a href="#play">Play</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Ali Khosrojerdi</h1>
+        <p class="role">Senior full-stack developer · Muscat, Oman</p>
+      </div>
+      <div>
+        <p class="lede">I have been building web products since 2015. These days I take them <strong>from the first sketch to release</strong>: the design, a Next.js, React or Vue front end, a Django, Express.js or Python back end, and the tests that keep it all honest.</p>
+        <div class="cta">
+          <a class="btn hot" href="#contact">Start a project</a>
+          <a class="btn ghost" href="#work">See the work</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="line" id="line" aria-label="How a product moves through my process">
+      <div class="draw" style="--i:1" aria-hidden="true">
+        <svg viewBox="0 0 160 120"><rect x="22" y="14" width="104" height="88" rx="4" fill="#fffdf6" stroke="#c9c2ad" stroke-width="2"/><g fill="none" stroke="#3b4a46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 30h58M34 40h38"/><path d="M34 54h34v30H34z" stroke-dasharray="4 4"/><path d="M76 56h36M76 66h28M76 76h32"/></g><g transform="rotate(38 118 70)"><rect x="104" y="30" width="12" height="70" rx="2" fill="#ffd166"/><rect x="104" y="30" width="12" height="10" fill="#ff6f59"/><path d="M104 100l6 14 6-14z" fill="#e8c9a0"/><path d="M108 109l2 5 2-5z" fill="#3b4a46"/></g></svg>
+      </div>
+      <div class="draw" style="--i:2" aria-hidden="true">
+        <svg viewBox="0 0 160 120"><rect x="16" y="18" width="128" height="86" rx="8" fill="#1b5e54"/><rect x="16" y="18" width="128" height="16" rx="8" fill="#134840"/><circle cx="28" cy="26" r="3" fill="#ff6f59"/><circle cx="38" cy="26" r="3" fill="#ffd166"/><circle cx="48" cy="26" r="3" fill="#bdeedd"/><rect x="26" y="42" width="52" height="8" rx="3" fill="#bdeedd"/><rect x="26" y="56" width="36" height="6" rx="3" fill="#ffffff88"/><rect x="26" y="74" width="32" height="20" rx="5" fill="#ff6f59"/><rect x="86" y="42" width="48" height="52" rx="6" fill="#ffffff22"/><path d="M98 60l-8 8 8 8M122 60l8 8-8 8M114 56l-8 26" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="draw" style="--i:3" aria-hidden="true">
+        <svg viewBox="0 0 160 120"><ellipse cx="80" cy="108" rx="48" ry="6" fill="#00000018"/><g><rect x="38" y="16" width="84" height="26" rx="6" fill="#2b3b37"/><rect x="38" y="46" width="84" height="26" rx="6" fill="#2b3b37"/><rect x="38" y="76" width="84" height="26" rx="6" fill="#2b3b37"/><g fill="#56706a"><rect x="48" y="26" width="40" height="6" rx="3"/><rect x="48" y="56" width="40" height="6" rx="3"/><rect x="48" y="86" width="40" height="6" rx="3"/></g><circle cx="104" cy="29" r="4" fill="#7ee0b8"/><circle cx="113" cy="29" r="4" fill="#7ee0b8"/><circle cx="104" cy="59" r="4" fill="#7ee0b8"/><circle cx="113" cy="59" r="4" fill="#ffd166"/><circle cx="104" cy="89" r="4" fill="#7ee0b8"/><circle cx="113" cy="89" r="4" fill="#7ee0b8"/></g></svg>
+      </div>
+      <div class="draw" style="--i:4" aria-hidden="true">
+        <svg viewBox="0 0 160 120"><rect x="34" y="12" width="92" height="98" rx="8" fill="#fffdf6" stroke="#c9c2ad" stroke-width="2"/><rect x="62" y="6" width="36" height="14" rx="5" fill="#56706a"/><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M46 38l6 6 10-12" stroke="#1f9d6e" stroke-width="4"/><path d="M46 62l6 6 10-12" stroke="#1f9d6e" stroke-width="4"/><path d="M46 86l6 6 10-12" stroke="#1f9d6e" stroke-width="4"/></g><g fill="#c9d6d1"><rect x="72" y="36" width="42" height="7" rx="3"/><rect x="72" y="60" width="34" height="7" rx="3"/><rect x="72" y="84" width="38" height="7" rx="3"/></g></svg>
+      </div>
+      <div class="draw" style="--i:5" aria-hidden="true">
+        <svg viewBox="0 0 160 120"><path d="M80 10c18 14 24 40 18 66H62c-6-26 0-52 18-66z" fill="#f4f7f6" stroke="#2b3b37" stroke-width="2.5"/><path d="M62 76l-14 20 18-6zM98 76l14 20-18-6z" fill="#ff6f59"/><circle cx="80" cy="44" r="10" fill="#1b5e54" stroke="#2b3b37" stroke-width="2.5"/><path d="M70 82h20l-4 14h-12z" fill="#ffd166"/><path d="M74 96h12l-6 16z" fill="#ff6f59"/><g stroke="#c9d6d1" stroke-width="3" stroke-linecap="round"><path d="M40 30h12M110 22h12M114 48h10"/></g></svg>
+      </div>
+
+      <div class="belt" aria-hidden="true"><div class="box" id="box"></div></div>
+
+      <div class="cap" style="--i:1"><h3>Sketch <span>1</span></h3><p>Flows and screens on paper first, then a clean, consistent interface.</p></div>
+      <div class="cap" style="--i:2"><h3>Front end <span>2</span></h3><p>React, Next.js, Vue.js, Angular.js and TypeScript.</p></div>
+      <div class="cap" style="--i:3"><h3>Back end <span>3</span></h3><p>Django, Express.js, Node.js and Python services on PostgreSQL.</p></div>
+      <div class="cap" style="--i:4"><h3>Tests <span>4</span></h3><p>Jest, Vitest, React Testing Library, Cypress and Playwright.</p></div>
+      <div class="cap" style="--i:5"><h3>Release <span>5</span></h3><p>Docker, GitHub Actions and a calm launch day.</p></div>
+    </div>
+
+    <div class="counter" aria-live="polite">
+      <span>Products shipped while you've been reading: <b id="count">0</b></span>
+      <button class="btn ghost" id="speed" type="button">Speed up the line</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Off the line lately</h2>
+      <p>Freelance, since 2024. On each project I own the whole thing: design, front end, back end, tests and deployment.</p>
+    </div>
+    <div class="work">
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="none"/><g transform="translate(232 62)"><g fill="#1b5e54"><circle r="34"/><g id="tooth"><rect x="-8" y="-46" width="16" height="16" rx="3"/></g><use href="#tooth" transform="rotate(45)"/><use href="#tooth" transform="rotate(90)"/><use href="#tooth" transform="rotate(135)"/><use href="#tooth" transform="rotate(180)"/><use href="#tooth" transform="rotate(225)"/><use href="#tooth" transform="rotate(270)"/><use href="#tooth" transform="rotate(315)"/></g><circle r="13" fill="#d5eee4"/></g><rect x="40" y="52" width="200" height="128" rx="14" fill="#2b3b37"/><rect x="50" y="62" width="180" height="108" rx="7" fill="#fff"/><g fill="#1b5e54"><rect x="64" y="132" width="16" height="26" rx="2"/><rect x="88" y="118" width="16" height="40" rx="2"/><rect x="112" y="104" width="16" height="54" rx="2"/></g><rect x="136" y="90" width="16" height="68" rx="2" fill="#ff6f59"/><rect x="64" y="74" width="70" height="9" rx="4" fill="#c9d6d1"/><g fill="#d5eee4"><rect x="166" y="96" width="52" height="14" rx="4"/><rect x="166" y="116" width="52" height="14" rx="4"/><rect x="166" y="136" width="52" height="14" rx="4"/></g><g fill="#1f9d6e"><circle cx="208" cy="103" r="3.5"/><circle cx="208" cy="123" r="3.5"/></g><circle cx="208" cy="143" r="3.5" fill="#ffd166"/></svg>
+        </div>
+        <div class="body">
+          <p class="kind">Manufacturing ERP</p>
+          <h3>Modular ERP</h3>
+          <p>For small manufacturers: sales, production, quality control, stock, purchasing and double-entry accounting, in Persian and English. The shop-floor tablet view keeps working offline.</p>
+          <div class="chips"><span>Django</span><span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>Ant Design</span><span>Playwright</span><span>Docker</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect x="34" y="38" width="190" height="130" rx="12" fill="#2b3b37"/><rect x="42" y="54" width="174" height="106" rx="5" fill="#fff"/><circle cx="52" cy="46" r="3" fill="#ff6f59"/><circle cx="62" cy="46" r="3" fill="#ffd166"/><g fill="#d5eee4"><rect x="54" y="66" width="46" height="40" rx="5"/><rect x="108" y="66" width="46" height="40" rx="5"/><rect x="162" y="66" width="44" height="40" rx="5"/></g><g fill="#c9d6d1"><rect x="54" y="114" width="40" height="7" rx="3"/><rect x="108" y="114" width="40" height="7" rx="3"/><rect x="162" y="114" width="36" height="7" rx="3"/></g><g fill="#1b5e54"><rect x="54" y="128" width="26" height="9" rx="4"/><rect x="108" y="128" width="26" height="9" rx="4"/><rect x="162" y="128" width="26" height="9" rx="4"/></g><rect x="206" y="64" width="78" height="126" rx="14" fill="#1b5e54"/><rect x="213" y="76" width="64" height="100" rx="6" fill="#fff"/><g fill="#d5eee4"><rect x="220" y="84" width="50" height="22" rx="4"/><rect x="220" y="112" width="50" height="22" rx="4"/><rect x="220" y="140" width="50" height="22" rx="4"/></g><g transform="translate(258 40) rotate(16)"><path d="M0 0h34l10 12-10 12H0z" fill="#ff6f59"/><circle cx="34" cy="12" r="3" fill="#fff"/><text x="5" y="17" font-size="13" font-weight="700" fill="#2a0d07" font-family="Source Sans 3,sans-serif">−20%</text></g></svg>
+        </div>
+        <div class="body">
+          <p class="kind">Deal comparison, web and mobile</p>
+          <h3>Afaryab</h3>
+          <p>Compares offers across Digikala, Snapp and Ofogh Kourosh. A Next.js site and an Expo app share one monorepo, one ranking engine and one offer API.</p>
+          <div class="chips"><span>Next.js</span><span>Expo</span><span>React Native</span><span>Turborepo</span><span>TypeScript</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect x="40" y="34" width="240" height="140" rx="12" fill="#fff" stroke="#c9d6d1" stroke-width="2"/><rect x="40" y="34" width="54" height="140" rx="12" fill="#1b5e54"/><rect x="82" y="34" width="12" height="140" fill="#1b5e54"/><g fill="#ffffff55"><rect x="52" y="54" width="30" height="7" rx="3"/><rect x="52" y="70" width="24" height="7" rx="3"/><rect x="52" y="86" width="28" height="7" rx="3"/></g><rect x="108" y="48" width="160" height="14" rx="7" fill="#eef4f1"/><g><rect x="108" y="74" width="160" height="26" rx="6" fill="#f5faf7"/><rect x="108" y="106" width="160" height="26" rx="6" fill="#f5faf7"/><rect x="108" y="138" width="160" height="26" rx="6" fill="#f5faf7"/></g><g fill="#c9d6d1"><rect x="118" y="83" width="64" height="8" rx="4"/><rect x="118" y="115" width="52" height="8" rx="4"/><rect x="118" y="147" width="58" height="8" rx="4"/></g><rect x="218" y="81" width="40" height="12" rx="6" fill="#1f9d6e"/><rect x="218" y="113" width="40" height="12" rx="6" fill="#ffd166"/><rect x="218" y="145" width="40" height="12" rx="6" fill="#ff6f59"/><g transform="translate(258 26) rotate(40)"><rect x="-5" y="0" width="10" height="44" rx="4" fill="#56706a"/><path d="M-14 -2a14 14 0 1 0 28 0l-6 0v8h-16v-8z" fill="#56706a"/></g></svg>
+        </div>
+        <div class="body">
+          <p class="kind">Client prototype</p>
+          <h3>Equipment management</h3>
+          <p>A responsive dashboard to register equipment, track status and warranty, and search and filter every record, on desktop and phone.</p>
+          <div class="chips"><span>React</span><span>TypeScript</span><span>Responsive UI</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="path" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>On the job since 2015</h2>
+      <p>Every role since 2015, drawn to scale. Coral is freelance work, running alongside Sternx.</p>
+    </div>
+    <div class="tl">
+      <div class="years"><span></span><div class="ticks" id="ticks"></div></div>
+      <div id="rows"></div>
+    </div>
+    <div class="notes">
+      <div class="note"><h3>Sternx</h3><ul><li>School management features in React and TypeScript, <b>25%</b> faster.</li><li>Parental control web app refactored, load time down <b>40%</b>.</li></ul></div>
+      <div class="note"><h3>SkyRoom</h3><ul><li>Rebuilt a 4-year-old SaaS app in Vue 3; beta MVP in 8 months.</li><li>Docs that cut onboarding by <b>3 weeks</b>; mentored 2 juniors.</li></ul></div>
+      <div class="note"><h3>Soshiant and Sishemi</h3><ul><li>Led the team's first move to React.js.</li><li>Agile workflows: output up <b>45%</b>, development time down <b>20%</b>.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="stack" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>Stack quest</h2>
+      <p>Every tool I use, as a card. Its level is the number of real jobs and projects where I've used it. Each card says when I reach for it and why. Inspect cards to collect them.</p>
+    </div>
+    <div class="quest-bar">
+      <div>
+        <div><b id="got">0</b> of <b id="all">0</b> cards inspected</div>
+        <div class="meter"><i id="gotbar"></i></div>
+      </div>
+      <div class="badges" id="badges"></div>
+    </div>
+    <div class="pickers">
+      <div><p>Filter by station</p><div class="seg" id="stages"></div></div>
+      <div><p>Pick a project, see the team it gets</p><div class="seg" id="loadouts"></div></div>
+    </div>
+    <p class="party" id="party" aria-live="polite">Pick a project type to see which cards I'd put on it.</p>
+    <div class="deck" id="deck"></div>
+  </div>
+</section>
+
+<section class="arcade band" id="play"><div class="wrap">
+    <div class="head">
+      <h2>Bug Patrol</h2>
+      <p>A short break. Parcels roll toward release. Squash the bugs before they ship, and let the clean ones through.</p>
+    </div>
+    <div class="cab">
+      <div class="hud" aria-live="off">
+        <span>Score<b id="g-score">0</b></span>
+        <span>Level<b id="g-level">1</b></span>
+        <span>Combo<b id="g-combo">x1</b></span>
+        <span>Lives<span class="lives" id="g-lives"><i></i><i></i><i></i></span></span>
+        <span>Tests<span class="charge"><i id="g-charge"></i></span></span>
+        <span>Best<b id="g-best">0</b></span>
+      </div>
+      <div class="screen" id="screen">
+        <canvas id="game" aria-label="Bug Patrol game board"></canvas>
+        <div class="overlay" id="ov">
+          <div class="panel">
+            <h3 id="ov-title">Bug Patrol</h3>
+            <p id="ov-text">Tap a parcel with a bug on it to fix it. Tapping a clean parcel is a false alarm. Three bugs shipped and the release is cancelled.</p>
+            <button class="btn hot" id="g-start" type="button">Start the shift</button>
+          </div>
+        </div>
+      </div>
+      <div class="pad">
+        <button class="btn ghost" id="g-pause" type="button" disabled>Pause</button>
+        <button class="btn hot" id="g-tests" type="button" disabled>Run the tests (T)</button>
+      </div>
+    </div>
+    <div class="howto">
+      <div><b>Fix bugs</b>Tap or click the bug, or press 1, 2 or 3 to fix the front bug on that belt. Fixes in a row raise your combo up to x5.</div>
+      <div><b>Run the tests</b>Every fix charges the test suite. When the bar is full, press T or the button to clear every bug on screen.</div>
+      <div><b>Coffee</b>Now and then a coffee rolls by. Tap it for an extra life. The line speeds up every 150 points.</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Got something to build?</h2>
+      <p>I work remotely with teams in any time zone. Send me the idea, the deadline and what exists already, and I'll reply with how I'd build it.</p>
+      <div class="cta"><button class="btn hot" id="copy" type="button">Copy my email</button><a class="btn ghost" href="https://www.linkedin.com/in/ali-khosrojerdi/">LinkedIn</a></div>
+      <p class="toast" id="toast" role="status"></p>
+    </div>
+    <div class="facts">
+      <div><span>Email</span><a href="mailto:ali.khosro72@gmail.com">ali.khosro72@gmail.com</a></div>
+      <div><span>Phone</span><a href="tel:+96893375274">+968 9337 5274</a></div>
+      <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/ali-khosrojerdi/">linkedin.com/in/ali-khosrojerdi</a></div>
+      <div><span>Based in</span><b>Muscat, Oman</b></div>
+      <div><span>Languages</span><b>Persian, English</b></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Ali Khosrojerdi, full-stack developer</span><span>Built by hand, tested before release.</span></div></footer>
+
+<script>
+{
+  const jobs = [
+    { name: 'Freelance', role: 'Independent, remote', from: 2024.0, to: null, free: true },
+    { name: 'Sternx', role: 'Full-stack, Tehran', from: 2023 + 4 / 12, to: null },
+    { name: 'SkyRoom', role: 'Front end, Tehran', from: 2020 + 10 / 12, to: 2023 + 3 / 12 },
+    { name: 'Soshiant', role: 'Front end, Tehran', from: 2019 + 2 / 12, to: 2020 + 10 / 12 },
+    { name: 'Sishemi', role: 'Front end, Tehran', from: 2018, to: 2019 + 2 / 12 },
+    { name: 'PDNCo', role: 'Front end, Tehran', from: 2017, to: 2018 },
+    { name: 'KaroSystem', role: 'Front end, Sabzevar', from: 2015 + 9 / 12, to: 2017 },
+  ];
+  const d = new Date();
+  const now = d.getFullYear() + d.getMonth() / 12;
+  const start = 2015, end = Math.max(2026, Math.ceil(now));
+  const pct = (y) => ((y - start) / (end - start)) * 100;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ticks = [];
+  for (let y = start; y <= end; y++) ticks.push('<span style="left:' + pct(y) + '%">' + y + '</span>');
+  document.getElementById('ticks').innerHTML = ticks.join('');
+  document.getElementById('rows').style.setProperty('--n', end - start);
+  document.getElementById('rows').innerHTML = jobs.map((j) => {
+    const to = j.to ?? now;
+    const span = (to - j.from).toFixed(1);
+    return '<div class="row"><div class="who"><b>' + esc(j.name) + '</b><small>' + esc(j.role) + '</small></div>'
+      + '<div class="track"><div class="bar' + (j.free ? ' free' : '') + '" style="left:' + pct(j.from) + '%;width:' + (pct(to) - pct(j.from)) + '%" title="' + esc(j.name) + ', about ' + span + ' years">'
+      + (j.to ? '' : 'now') + '</div></div></div>';
+  }).join('');
+
+  const box = document.getElementById('box');
+  const count = document.getElementById('count');
+  let shipped = 0;
+  box.addEventListener('animationiteration', () => { shipped += 1; count.textContent = shipped; });
+
+  const speed = document.getElementById('speed');
+  let fast = false;
+  speed.addEventListener('click', () => {
+    fast = !fast;
+    const dur = fast ? '3s' : '10s';
+    box.style.animationDuration = dur;
+    document.querySelectorAll('.draw').forEach((el, i) => {
+      el.style.animationDuration = dur;
+      el.style.animationDelay = (i * (fast ? 0.6 : 2)) + 's';
+    });
+    speed.textContent = fast ? 'Back to a sane pace' : 'Speed up the line';
+  });
+
+  const toast = document.getElementById('toast');
+  document.getElementById('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('ali.khosro72@gmail.com');
+      toast.textContent = 'Copied: ali.khosro72@gmail.com';
+    } catch (e) {
+      toast.textContent = 'Copy blocked here. The address is ali.khosro72@gmail.com';
+    }
+  });
+}
+
+{
+  /* ---------- Stack quest ---------- */
+  const cards = [
+    { id: 'js', name: 'JavaScript', stage: 'front', seen: ['KaroSystem', 'PDNCo', 'Sishemi', 'Soshiant', 'SkyRoom', 'Sternx', 'Freelance'], when: 'Every single day, on both sides of the wire.', why: 'It runs in the browser, on the server and on phones. One language, the whole product.' },
+    { id: 'ts', name: 'TypeScript', stage: 'front', seen: ['Sternx', 'Modular ERP', 'Afaryab', 'Equipment management'], when: 'Anything that will live longer than a sprint.', why: 'Types catch the bug before a user does, and make refactors safe.' },
+    { id: 'react', name: 'React', stage: 'front', seen: ['KaroSystem', 'PDNCo', 'Soshiant', 'Sternx', 'Modular ERP', 'Equipment management'], when: 'Product UI with lots of interaction and state.', why: 'Components scale from one widget to a whole ERP, with the biggest ecosystem around.' },
+    { id: 'next', name: 'Next.js', stage: 'front', seen: ['Sternx', 'Afaryab'], when: 'Sites that need search ranking, a fast first load, or API routes next to the UI.', why: 'Server rendering, routing and the back end in one project.' },
+    { id: 'vue', name: 'Vue.js', stage: 'front', seen: ['SkyRoom', 'Sternx'], when: 'An existing Vue codebase, or a team that wants a gentle learning curve.', why: 'Single-file components stay tidy. I rebuilt a 4-year-old SaaS app in Vue 3.' },
+    { id: 'rn', name: 'React Native / Expo', stage: 'front', seen: ['Afaryab'], when: 'The product needs real iOS and Android apps alongside the web.', why: 'Share logic and types with the web app instead of building everything three times.' },
+    { id: 'redux', name: 'Redux', stage: 'data', seen: ['KaroSystem'], when: 'Large apps where many screens share complex state.', why: 'Predictable updates and great dev tools for tracing every change.' },
+    { id: 'zustand', name: 'Zustand', stage: 'data', seen: ['Freelance'], when: 'Small to medium client state.', why: 'A store in a few lines, with no boilerplate.' },
+    { id: 'rq', name: 'React Query', stage: 'data', seen: ['Freelance'], when: 'Anything that loads data from a server.', why: 'Caching, refetching and loading states for free. It deletes piles of effect code.' },
+    { id: 'node', name: 'Node.js / Express.js', stage: 'back', seen: ['Sternx', 'Freelance'], when: 'Light APIs and real-time services.', why: 'Same language as the front end, quick to ship, easy to share types.' },
+    { id: 'py', name: 'Python', stage: 'back', seen: ['Sternx', 'Modular ERP'], when: 'Business logic, data jobs and scripts.', why: 'Readable, with libraries for nearly everything.' },
+    { id: 'django', name: 'Django', stage: 'back', seen: ['Modular ERP'], when: 'Data-heavy business systems: ERPs, back offices, admin panels.', why: 'Auth, ORM, migrations and an admin from day one, so time goes into the business rules.' },
+    { id: 'pg', name: 'PostgreSQL', stage: 'back', seen: ['Modular ERP'], when: 'The default for anything holding money, stock or orders.', why: 'Real transactions and constraints keep the numbers right.' },
+    { id: 'jest', name: 'Jest + Testing Library', stage: 'test', seen: ['Freelance'], when: 'Unit and component tests in React apps.', why: 'Tests the UI the way a user sees it, not its internals.' },
+    { id: 'vitest', name: 'Vitest', stage: 'test', seen: ['Modular ERP'], when: 'Projects built with Vite.', why: 'Jest-style tests that start instantly.' },
+    { id: 'pw', name: 'Playwright', stage: 'test', seen: ['Modular ERP'], when: 'End-to-end flows that cross several apps.', why: 'Real browsers, reliable waits, and traces when something breaks.' },
+    { id: 'cy', name: 'Cypress', stage: 'test', seen: ['Freelance'], when: 'Teams already set up on Cypress, or fast local UI checks.', why: 'You watch the test drive the app, which makes debugging easy.' },
+    { id: 'docker', name: 'Docker', stage: 'test', seen: ['Modular ERP'], when: 'Every deploy, and every on-prem install.', why: 'It runs the same on my laptop, on the server and at the client.' },
+    { id: 'gha', name: 'GitHub Actions', stage: 'test', seen: ['Freelance'], when: 'Every push.', why: 'Lint, tests and builds run before anything reaches release.' },
+  ];
+  const stages = [['all', 'All'], ['front', 'Front end'], ['data', 'State and data'], ['back', 'Back end'], ['test', 'Tests and release']];
+  const loadouts = [
+    { id: 'erp', name: 'Business system', ids: ['ts', 'react', 'django', 'py', 'pg', 'pw', 'docker'], note: 'Django and PostgreSQL keep the money and stock correct, React and TypeScript make dense screens pleasant, and Playwright guards the long flows.' },
+    { id: 'saas', name: 'SaaS dashboard', ids: ['ts', 'react', 'rq', 'zustand', 'node', 'pg', 'vitest', 'gha'], note: 'React Query handles server data, Zustand the little bits of UI state, and a Node API with PostgreSQL behind it.' },
+    { id: 'site', name: 'Marketing or content site', ids: ['ts', 'next', 'jest', 'gha'], note: 'Next.js for fast, search-friendly pages, with a light test layer and automatic deploys.' },
+    { id: 'mobile', name: 'Web plus mobile app', ids: ['ts', 'next', 'rn', 'rq', 'node', 'pw'], note: 'Next.js for the web and Expo for the phones, sharing types and logic in one monorepo.' },
+  ];
+  const badgeDefs = [
+    { n: 1, name: 'First look', fill: '#ffd166' },
+    { n: 8, name: 'Curious', fill: '#7ee0b8' },
+    { n: cards.length, name: 'Full stack', fill: '#ff6f59' },
+  ];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rarity = (n) => n >= 6 ? ['Legendary', 'r4'] : n >= 4 ? ['Epic', 'r3'] : n >= 2 ? ['Rare', 'r2'] : ['Common', 'r1'];
+  const maxSeen = Math.max(...cards.map((c) => c.seen.length));
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  let seenIds = new Set();
+  try { seenIds = new Set(JSON.parse(store.get('ak-stack-seen') || '[]')); } catch (e) {}
+
+  const deck = document.getElementById('deck');
+  deck.innerHTML = cards.map((c) => {
+    const [r, cls] = rarity(c.seen.length);
+    return '<button class="tcard" type="button" data-id="' + c.id + '" data-stage="' + c.stage + '">'
+      + '<span class="top"><h3>' + esc(c.name) + '</h3><span class="rar ' + cls + '">' + r + '</span></span>'
+      + '<span class="lv">Lv ' + c.seen.length + '<span class="meter"><i style="width:' + (c.seen.length / maxSeen * 100) + '%"></i></span></span>'
+      + '<dl><dt>When I reach for it</dt><dd>' + esc(c.when) + '</dd><dt>Why</dt><dd>' + esc(c.why) + '</dd></dl>'
+      + '<span class="seen">Used at: ' + esc(c.seen.join(', ')) + '</span>'
+      + '<span class="stamp">Inspected</span></button>';
+  }).join('');
+  document.getElementById('all').textContent = cards.length;
+
+  const badgeSvg = (fill) => '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2l3.4 6.9 7.6 1.1-5.5 5.4 1.3 7.6L14 19.4 7.2 23l1.3-7.6L3 10l7.6-1.1z" fill="' + fill + '" stroke="#10231f" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  const renderProgress = () => {
+    const n = seenIds.size;
+    document.getElementById('got').textContent = n;
+    document.getElementById('gotbar').style.width = (n / cards.length * 100) + '%';
+    document.getElementById('badges').innerHTML = badgeDefs.map((b) => '<span class="badge' + (n >= b.n ? ' on' : '') + '" title="Inspect ' + b.n + ' cards">' + badgeSvg(b.fill) + esc(b.name) + '</span>').join('');
+    deck.querySelectorAll('.tcard').forEach((el) => el.classList.toggle('seen-it', seenIds.has(el.dataset.id)));
+  };
+  deck.addEventListener('click', (e) => {
+    const el = e.target.closest('.tcard');
+    if (!el) return;
+    seenIds.add(el.dataset.id);
+    store.set('ak-stack-seen', JSON.stringify([...seenIds]));
+    renderProgress();
+  });
+  renderProgress();
+
+  const stageBox = document.getElementById('stages');
+  stageBox.innerHTML = stages.map(([id, label], i) => '<button type="button" data-s="' + id + '" aria-pressed="' + (i === 0) + '">' + label + '</button>').join('');
+  stageBox.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    stageBox.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    deck.querySelectorAll('.tcard').forEach((el) => { el.hidden = b.dataset.s !== 'all' && el.dataset.stage !== b.dataset.s; });
+  });
+
+  const loadBox = document.getElementById('loadouts');
+  const party = document.getElementById('party');
+  loadBox.innerHTML = loadouts.map((l) => '<button type="button" data-l="' + l.id + '" aria-pressed="false">' + esc(l.name) + '</button>').join('');
+  loadBox.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    loadBox.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(on && x === b)));
+    const l = loadouts.find((x) => x.id === b.dataset.l);
+    deck.querySelectorAll('.tcard').forEach((el) => {
+      const inTeam = on && l.ids.includes(el.dataset.id);
+      el.classList.toggle('pick', inTeam);
+      el.classList.toggle('dim', on && !inTeam);
+    });
+    party.innerHTML = on ? '<b>' + esc(l.name) + ', ' + l.ids.length + ' cards:</b> ' + esc(l.note) : 'Pick a project type to see which cards I\'d put on it.';
+  });
+
+  /* ---------- Bug Patrol ---------- */
+  const cv = document.getElementById('game');
+  const ctx = cv.getContext('2d');
+  const ov = document.getElementById('ov');
+  const $ = (id) => document.getElementById(id);
+  const ui = { score: $('g-score'), level: $('g-level'), combo: $('g-combo'), lives: $('g-lives'), charge: $('g-charge'), best: $('g-best'), pause: $('g-pause'), tests: $('g-tests') };
+  let W = 0, H = 0, dpr = 1;
+  let best = Number(store.get('ak-bugpatrol-best')) || 0;
+  ui.best.textContent = best;
+  const G = { state: 'idle', score: 0, lives: 3, level: 1, combo: 1, charge: 0, items: [], parts: [], floats: [], spawnIn: 0, t: 0, flash: 0 };
+
+  const geo = () => {
+    const top = 34, bottom = 14, laneH = (H - top - bottom) / 3;
+    const s = Math.max(28, Math.min(48, laneH * 0.5));
+    return { laneH, s, laneY: (i) => top + laneH * (i + 0.5), x0: 16, xEnd: W - 78 };
+  };
+  const posed = () => {
+    const g = geo();
+    G.items = [
+      { lane: 0, x: g.xEnd * 0.22, kind: 'clean' }, { lane: 0, x: g.xEnd * 0.62, kind: 'bug' },
+      { lane: 1, x: g.xEnd * 0.4, kind: 'bug' }, { lane: 1, x: g.xEnd * 0.85, kind: 'clean', fixed: true },
+      { lane: 2, x: g.xEnd * 0.12, kind: 'coffee' }, { lane: 2, x: g.xEnd * 0.55, kind: 'clean' },
+    ];
+  };
+
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (G.state === 'idle') posed();
+    if (G.state !== 'run') draw();
+  };
+  const gameRo = new ResizeObserver(resize);
+  gameRo.observe(cv);
+
+  // Seconds for a parcel to cross the belt: about 7 at level 1, never under 2.6.
+  const speed = () => { const g = geo(); return (g.xEnd - g.x0) / Math.max(2.6, 7 - 0.45 * (G.level - 1)); };
+  const hud = () => {
+    ui.score.textContent = G.score; ui.level.textContent = G.level; ui.combo.textContent = 'x' + G.combo;
+    ui.lives.innerHTML = [0, 1, 2].map((i) => '<i class="' + (i < G.lives ? '' : 'off') + '"></i>').join('');
+    ui.charge.style.width = (G.charge * 100) + '%';
+    ui.tests.disabled = !(G.state === 'run' && G.charge >= 1);
+    ui.pause.disabled = !(G.state === 'run' || G.state === 'paused');
+    ui.pause.textContent = G.state === 'paused' ? 'Resume' : 'Pause';
+  };
+  const float = (x, y, text, color) => G.floats.push({ x, y, text, color, life: 1 });
+  const burst = (x, y, color) => { for (let i = 0; i < 14; i++) { const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 140; G.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.6 + Math.random() * 0.3, color }); } };
+  const addScore = (n) => {
+    const before = Math.floor(G.score / 150);
+    G.score = Math.max(0, G.score + n);
+    if (Math.floor(G.score / 150) > before) { G.level += 1; float(W / 2, 40, 'Level ' + G.level + ': the line speeds up', '#ffd166'); }
+  };
+
+  const fix = (it, y) => {
+    it.fixed = true; it.fixT = 0.6;
+    addScore(10 * G.combo);
+    float(it.x, y - 20, '+' + (10 * G.combo), '#7ee0b8');
+    burst(it.x, y - geo().s * 0.45, '#7ee0b8');
+    G.combo = Math.min(5, G.combo + 1);
+    G.charge = Math.min(1, G.charge + 0.2);
+  };
+  const tap = (it) => {
+    const y = geo().laneY(it.lane);
+    if (it.kind === 'bug' && !it.fixed) fix(it, y);
+    else if (it.kind === 'coffee') {
+      G.items.splice(G.items.indexOf(it), 1);
+      if (G.lives < 3) { G.lives += 1; float(it.x, y - 20, 'Extra life', '#ffd166'); } else { addScore(15); float(it.x, y - 20, '+15', '#ffd166'); }
+    } else if (!it.fixed || it.kind === 'clean') {
+      addScore(-5); G.combo = 1; it.shake = 0.3;
+      float(it.x, y - 20, 'False alarm -5', '#ff8a77');
+    }
+    hud();
+  };
+  const runTests = () => {
+    if (G.state !== 'run' || G.charge < 1) return;
+    G.charge = 0;
+    G.items.filter((it) => it.kind === 'bug' && !it.fixed).forEach((it) => fix(it, geo().laneY(it.lane)));
+    G.charge = 0;
+    G.flash = 0.35;
+    float(W / 2, H / 2, 'All tests passing', '#7ee0b8');
+    hud();
+  };
+
+  const spawn = () => {
+    const g = geo();
+    const free = [0, 1, 2].filter((l) => !G.items.some((it) => it.lane === l && it.x < g.s * 1.8));
+    if (!free.length) return;
+    const lane = free[Math.floor(Math.random() * free.length)];
+    const r = Math.random();
+    const bugP = Math.min(0.6, 0.38 + 0.03 * G.level);
+    const kind = r < 0.035 ? 'coffee' : r < 0.035 + bugP ? 'bug' : 'clean';
+    G.items.push({ lane, x: -g.s, kind });
+  };
+
+  const update = (dt) => {
+    const g = geo();
+    G.t += dt;
+    G.spawnIn -= dt;
+    if (G.spawnIn <= 0) { spawn(); G.spawnIn = Math.max(0.42, 1.35 * 0.88 ** (G.level - 1)) * (0.7 + Math.random() * 0.6); }
+    const v = speed();
+    for (const it of [...G.items]) {
+      it.x += v * dt;
+      if (it.fixT) it.fixT = Math.max(0, it.fixT - dt);
+      if (it.shake) it.shake = Math.max(0, it.shake - dt);
+      if (it.x > g.xEnd + g.s * 0.3) {
+        G.items.splice(G.items.indexOf(it), 1);
+        const y = g.laneY(it.lane);
+        if (it.kind === 'bug' && !it.fixed) {
+          G.lives -= 1; G.combo = 1; G.flash = 0.5;
+          float(g.xEnd - 30, y - 20, 'Bug shipped!', '#ff8a77');
+          if (G.lives <= 0) { over(); return; }
+        } else if (it.kind !== 'coffee') {
+          addScore(5); float(g.xEnd - 10, y - 20, '+5', '#bdeedd');
+        }
+        hud();
+      }
+    }
+    for (const p of G.parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; p.life -= dt; }
+    G.parts = G.parts.filter((p) => p.life > 0);
+    for (const f of G.floats) { f.y -= 30 * dt; f.life -= dt * 0.9; }
+    G.floats = G.floats.filter((f) => f.life > 0);
+    G.flash = Math.max(0, G.flash - dt);
+  };
+
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+  const drawBox = (x, y, s, fixed) => {
+    ctx.fillStyle = '#00000030'; rr(x - s / 2 + 3, y - s * 0.38 + 5, s, s * 0.76, 6); ctx.fill();
+    ctx.fillStyle = '#ff6f59'; rr(x - s / 2, y - s * 0.38, s, s * 0.76, 6); ctx.fill();
+    ctx.fillStyle = '#d94e3a'; rr(x - s / 2, y + s * 0.2, s, s * 0.18, [0, 0, 6, 6]); ctx.fill();
+    ctx.fillStyle = '#ffd166'; ctx.fillRect(x - s * 0.08, y - s * 0.38, s * 0.16, s * 0.76);
+    if (fixed) {
+      ctx.fillStyle = '#1f9d6e'; ctx.beginPath(); ctx.arc(x + s * 0.42, y - s * 0.38, s * 0.2, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(x + s * 0.33, y - s * 0.38); ctx.lineTo(x + s * 0.4, y - s * 0.31); ctx.lineTo(x + s * 0.52, y - s * 0.46); ctx.stroke();
+    }
+  };
+  const drawBug = (x, y, s, t) => {
+    const b = s * 0.3, wig = Math.sin(t * 18) * b * 0.18;
+    ctx.strokeStyle = '#10231f'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    for (const side of [-1, 1]) for (const k of [-1, 0, 1]) {
+      ctx.beginPath(); ctx.moveTo(x + side * b * 0.6, y + k * b * 0.45);
+      ctx.lineTo(x + side * b * 1.25, y + k * b * 0.6 + (k === 0 ? wig : -wig) * side); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(x - b * 0.25, y - b * 0.95); ctx.lineTo(x - b * 0.55, y - b * 1.45 + wig); ctx.moveTo(x + b * 0.25, y - b * 0.95); ctx.lineTo(x + b * 0.55, y - b * 1.45 - wig); ctx.stroke();
+    ctx.fillStyle = '#10231f'; ctx.beginPath(); ctx.ellipse(x, y - b * 0.75, b * 0.45, b * 0.38, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#2f8f4e'; ctx.beginPath(); ctx.ellipse(x, y + b * 0.1, b * 0.75, b * 0.85, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#10231f'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x, y - b * 0.7); ctx.lineTo(x, y + b * 0.9); ctx.stroke();
+    ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(x - b * 0.32, y - b * 0.1, b * 0.14, 0, 7); ctx.arc(x + b * 0.36, y + b * 0.35, b * 0.12, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x - b * 0.17, y - b * 0.8, b * 0.13, 0, 7); ctx.arc(x + b * 0.17, y - b * 0.8, b * 0.13, 0, 7); ctx.fill();
+    ctx.fillStyle = '#10231f'; ctx.beginPath(); ctx.arc(x - b * 0.15, y - b * 0.78, b * 0.06, 0, 7); ctx.arc(x + b * 0.19, y - b * 0.78, b * 0.06, 0, 7); ctx.fill();
+  };
+  const drawCoffee = (x, y, s, t) => {
+    const c = s * 0.5;
+    ctx.fillStyle = '#00000030'; ctx.beginPath(); ctx.ellipse(x + 3, y + c * 0.75, c * 0.7, c * 0.15, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + c * 0.55, y + c * 0.05, c * 0.25, -1.4, 1.4); ctx.stroke();
+    ctx.fillStyle = '#ffffff'; rr(x - c * 0.55, y - c * 0.35, c * 1.1, c * 1.05, [3, 3, 9, 9]); ctx.fill();
+    ctx.fillStyle = '#6b4226'; ctx.fillRect(x - c * 0.48, y - c * 0.3, c * 0.96, c * 0.18);
+    ctx.fillStyle = '#ff6f59'; ctx.fillRect(x - c * 0.55, y + c * 0.12, c * 1.1, c * 0.16);
+    ctx.strokeStyle = '#ffffffaa'; ctx.lineWidth = 2;
+    for (const k of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + k * c * 0.2, y - c * 0.5); ctx.quadraticCurveTo(x + k * c * 0.2 + Math.sin(t * 4 + k) * 5, y - c * 0.8, x + k * c * 0.2, y - c * 1.05); ctx.stroke(); }
+  };
+
+  function draw() {
+    if (!W || !H) return;
+    const g = geo();
+    ctx.fillStyle = '#123a33'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#bdeedd'; ctx.font = '600 13px "Source Sans 3", sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('Build line', 16, 22);
+    ctx.textAlign = 'right'; ctx.fillText('Release', W - 16, 22);
+    const off = (G.t * speed()) % 24;
+    for (let l = 0; l < 3; l++) {
+      const y = g.laneY(l), bh = g.laneH * 0.3;
+      ctx.fillStyle = '#0b2621'; rr(g.x0 - 6, y - bh / 2 + g.s * 0.3, W - 16 - g.x0 + 6, bh, bh / 2); ctx.fill();
+      ctx.save(); ctx.beginPath(); ctx.rect(g.x0, y - bh / 2 + g.s * 0.3, g.xEnd - g.x0 + 40, bh); ctx.clip();
+      ctx.fillStyle = '#1b5e54';
+      for (let x = g.x0 - 24 + off; x < g.xEnd + 40; x += 24) ctx.fillRect(x, y - bh / 2 + g.s * 0.3, 12, bh);
+      ctx.restore();
+      ctx.fillStyle = '#bdeedd88'; ctx.font = '700 12px "Source Sans 3", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(String(l + 1), 4, y + 4);
+    }
+    const gx = W - 70;
+    ctx.fillStyle = '#0b2621'; rr(gx, 30, 56, H - 44, 10); ctx.fill();
+    ctx.fillStyle = G.flash > 0 && G.lives < 3 ? '#ff6f59' : '#7ee0b8';
+    for (let l = 0; l < 3; l++) { ctx.beginPath(); ctx.arc(gx + 28, g.laneY(l) - g.s * 0.1, 7, 0, 7); ctx.fill(); }
+    for (const it of G.items) {
+      const y = g.laneY(it.lane) + (it.shake ? Math.sin(G.t * 60) * 3 : 0);
+      if (it.kind === 'coffee') { drawCoffee(it.x, y, g.s, G.t); continue; }
+      drawBox(it.x, y, g.s, it.fixed);
+      if (it.kind === 'bug' && !it.fixed) drawBug(it.x, y - g.s * 0.05, g.s, G.t + it.x * 0.01);
+    }
+    for (const p of G.parts) { ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color; ctx.fillRect(p.x - 2, p.y - 2, 4, 4); }
+    ctx.globalAlpha = 1;
+    ctx.textAlign = 'center'; ctx.font = '700 16px "Source Sans 3", sans-serif';
+    for (const f of G.floats) { ctx.globalAlpha = Math.max(0, f.life); ctx.lineWidth = 4; ctx.strokeStyle = '#0b2621'; ctx.strokeText(f.text, f.x, f.y); ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y); }
+    ctx.globalAlpha = 1;
+    if (G.flash > 0) { ctx.fillStyle = 'rgba(255,111,89,' + (G.flash * 0.4) + ')'; ctx.fillRect(0, 0, W, H); }
+  }
+
+  let last = 0, raf = 0;
+  const loop = (ts) => {
+    if (G.state !== 'run') return;
+    const dt = Math.min(0.05, (ts - (last || ts)) / 1000);
+    last = ts;
+    update(dt);
+    if (G.state === 'run') { draw(); raf = requestAnimationFrame(loop); }
+  };
+  const start = () => {
+    Object.assign(G, { state: 'run', score: 0, lives: 3, level: 1, combo: 1, charge: 0, items: [], parts: [], floats: [], spawnIn: 0.3, flash: 0 });
+    ov.hidden = true; hud(); last = 0;
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  };
+  const pause = (force) => {
+    if (G.state === 'run') { G.state = 'paused'; cancelAnimationFrame(raf); }
+    else if (G.state === 'paused' && !force) { G.state = 'run'; last = 0; raf = requestAnimationFrame(loop); }
+    hud();
+  };
+  function over() {
+    G.state = 'over'; cancelAnimationFrame(raf);
+    const record = G.score > best;
+    if (record) { best = G.score; store.set('ak-bugpatrol-best', String(best)); ui.best.textContent = best; }
+    $('ov-title').textContent = record ? 'New best: ' + G.score : 'Release cancelled';
+    $('ov-text').textContent = 'Three bugs reached production. You scored ' + G.score + ' and reached level ' + G.level + '. ' + (record ? 'That beats your old best.' : 'Your best is ' + best + '.');
+    $('g-start').textContent = 'Another shift';
+    ov.hidden = false; draw(); hud();
+  }
+
+  $('g-start').addEventListener('click', start);
+  ui.pause.addEventListener('click', () => pause(false));
+  ui.tests.addEventListener('click', runTests);
+  cv.addEventListener('pointerdown', (e) => {
+    if (G.state !== 'run') return;
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, g = geo();
+    let hit = null, bestD = Infinity;
+    for (const it of G.items) {
+      const dx = Math.abs(it.x - x), dy = Math.abs(g.laneY(it.lane) - g.s * 0.1 - y);
+      if (dx < g.s * 0.75 && dy < g.s * 0.8 && dx + dy < bestD) { hit = it; bestD = dx + dy; }
+    }
+    if (hit) tap(hit);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (G.state !== 'run' && G.state !== 'paused') return;
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    if (e.key === 't' || e.key === 'T') runTests();
+    else if (e.key === 'p' || e.key === 'P') pause(false);
+    else if (['1', '2', '3'].includes(e.key) && G.state === 'run') {
+      const lane = Number(e.key) - 1;
+      const target = G.items.filter((it) => it.lane === lane && it.kind === 'bug' && !it.fixed).sort((a, b) => b.x - a.x)[0];
+      if (target) tap(target);
+    }
+  });
+  const gameIo = new IntersectionObserver((es) => { if (!es[0].isIntersecting && G.state === 'run') pause(true); });
+  gameIo.observe(cv);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && G.state === 'run') pause(true); });
+
+  posed(); hud(); resize();
+  if (document.fonts) document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
