@@ -186,7 +186,39 @@ footer .wrap{padding:18px max(5vw,16px);display:flex;justify-content:space-betwe
 .howto div{background:#ffffff12;border:1px solid #ffffff26;border-radius:14px;padding:14px 16px;color:#d8efe7}
 .howto b{display:block;color:#fff;font-family:Fraunces,serif;font-size:20px;margin-bottom:4px}
 .arcade .head p{color:#d8efe7}
-@media (max-width:700px){.pickers,.howto{grid-template-columns:minmax(0,1fr)}.quest-bar{grid-template-columns:minmax(0,1fr)}.nav{position:static}.nav nav{flex-wrap:nowrap;overflow-x:auto;width:100%}.nav nav a{flex:none}html{scroll-padding-top:0}}
+
+/* toolkit: what each tool is and how it runs */
+.kit-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.kit-tabs button{font:600 15px "Source Sans 3",sans-serif;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.kit-tabs button[aria-selected=true]{background:var(--field);border-color:var(--field);color:#fff}
+.kit-tabs button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.kit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.kit{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:8px}
+.kit .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--coral-ink)}
+.kit .tag i{width:8px;height:8px;border-radius:2px;background:var(--coral);display:inline-block;transform:rotate(-8deg)}
+.kit h3{font-size:22px}
+.kit .what,.kit .how{font-size:15px;line-height:1.5;color:var(--muted)}
+.kit .what b,.kit .how b{color:var(--ink);font-weight:700}
+.kit .how{padding-top:6px;border-top:1px dashed var(--line)}
+
+/* interview accordion */
+.acc{display:grid;gap:10px}
+.acc details{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.acc details[open]{border-color:color-mix(in srgb,var(--coral) 45%,var(--line))}
+.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 18px;font-weight:700;font-size:17px;line-height:1.35}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:focus-visible{outline:3px solid var(--coral);outline-offset:-3px;border-radius:16px}
+.acc summary .q{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:620;font-size:clamp(17px,2.2vw,20px)}
+.acc summary .plus{width:28px;height:28px;border-radius:8px;background:var(--mint);color:var(--ink);display:grid;place-items:center;font:700 18px "Source Sans 3",sans-serif;flex:none;transition:transform .2s,background .2s}
+.acc details[open] summary .plus{background:var(--coral);color:#2a0d07;transform:rotate(45deg)}
+.acc .ans{padding:0 18px 18px;color:var(--muted);font-size:16px;line-height:1.55;display:grid;gap:10px}
+.acc .ans p{max-width:62em}
+.acc .ans ul{margin:0;padding-left:18px}
+.acc .ans li{margin-bottom:4px}
+.acc .ans li::marker{color:var(--coral)}
+.acc .topic{display:block;font-size:13px;font-weight:700;color:var(--coral-ink);margin-bottom:4px;font-family:"Source Sans 3",sans-serif;letter-spacing:0}
+
+@media (max-width:700px){.pickers,.howto,.kit-grid{grid-template-columns:minmax(0,1fr)}.quest-bar{grid-template-columns:minmax(0,1fr)}.nav{position:static}.nav nav{flex-wrap:nowrap;overflow-x:auto;width:100%}.nav nav a{flex:none}html{scroll-padding-top:0}}
 
 @media (max-width:900px){
 .hero-top,.contact .wrap{grid-template-columns:minmax(0,1fr)}
@@ -223,6 +255,8 @@ footer .wrap{padding:18px max(5vw,16px);display:flex;justify-content:space-betwe
       <a href="#work">Work</a>
       <a href="#path">Path</a>
       <a href="#stack">Stack</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#interview">Interview</a>
       <a href="#play">Play</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -361,6 +395,27 @@ footer .wrap{padding:18px max(5vw,16px);display:flex;justify-content:space-betwe
     </div>
     <p class="party" id="party" aria-live="polite">Pick a project type to see which cards I'd put on it.</p>
     <div class="deck" id="deck"></div>
+  </div>
+</section>
+
+<section class="band" id="toolkit" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>The toolkit, explained</h2>
+      <p>Languages, frameworks and libraries I ship with. What each one is, and how it actually runs when a product is on the line.</p>
+    </div>
+    <div class="kit-tabs" role="tablist" aria-label="Toolkit categories" id="kit-tabs"></div>
+    <div class="kit-grid" id="kit-grid"></div>
+  </div>
+</section>
+
+<section class="band" id="interview" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>Interview desk</h2>
+      <p>Questions I get asked, answered the way I would say them in a room: short, concrete, and tied to real systems.</p>
+    </div>
+    <div class="acc" id="acc"></div>
   </div>
 </section>
 
@@ -573,6 +628,171 @@ footer .wrap{padding:18px max(5vw,16px);display:flex;justify-content:space-betwe
     });
     party.innerHTML = on ? '<b>' + esc(l.name) + ', ' + l.ids.length + ' cards:</b> ' + esc(l.note) : 'Pick a project type to see which cards I\'d put on it.';
   });
+
+  /* ---------- Toolkit explained ---------- */
+  const kitItems = [
+    { cat: 'lang', name: 'JavaScript', what: 'The language the browser already speaks. Also runs on servers through Node.js.', how: 'The engine parses your source, turns it into bytecode, then JIT-compiles hot paths. Events, promises and the event loop keep UI and I/O non-blocking.' },
+    { cat: 'lang', name: 'TypeScript', what: 'JavaScript plus a static type system that is erased at build time.', how: 'The compiler (tsc or your bundler) checks types, then emits plain JS. Types never ship to production; they only protect the build and the editor.' },
+    { cat: 'lang', name: 'Python', what: 'A readable general-purpose language, strong for APIs, scripts and data work.', how: 'CPython reads .py files into bytecode and runs them on a virtual machine. Django sits on that runtime and talks to the OS and database through its ORM.' },
+    { cat: 'fw', name: 'React', what: 'A UI library: you describe the screen as components, React updates the DOM for you.', how: 'State changes schedule a re-render. React diffs a virtual tree against the last one and only patches the real DOM where needed. Hooks hold state and side effects inside those components.' },
+    { cat: 'fw', name: 'Next.js', what: 'A React framework with routing, server rendering and API routes in one project.', how: 'Pages and App Router files become routes. The server can render HTML first (SSR/SSG), hydrate on the client, and run Route Handlers for back-end work next to the UI.' },
+    { cat: 'fw', name: 'Vue.js', what: 'A progressive UI framework with a gentle learning curve and single-file components.', how: 'Templates compile to render functions. A reactivity system tracks which data each component reads, then re-renders only those when that data changes.' },
+    { cat: 'fw', name: 'React Native / Expo', what: 'Build iOS and Android apps with React, sharing logic with the web.', how: 'Components map to native views, not HTML. The JS thread drives layout and business logic; Expo wraps the toolchain so you can ship without wrestling native projects day one.' },
+    { cat: 'fw', name: 'Django', what: 'A batteries-included Python web framework for data-heavy products.', how: 'A request hits URLconf → view → model. The ORM turns Python into SQL, migrations keep the schema in git, and middleware wraps auth, sessions and security.' },
+    { cat: 'fw', name: 'Node.js / Express.js', what: 'JavaScript on the server, with Express as a thin HTTP layer.', how: 'Node’s event loop handles sockets without one thread per request. Express middleware chains run in order: parse body, auth, then your route handler returns JSON or streams.' },
+    { cat: 'lib', name: 'Redux', what: 'A predictable store for shared client state in large React apps.', how: 'You dispatch an action. A pure reducer returns the next state. Subscribed components re-render. DevTools can replay every step.' },
+    { cat: 'lib', name: 'Zustand', what: 'A tiny React store with almost no boilerplate.', how: 'You create a store with setters. Components subscribe to slices with a hook. Updates trigger only the subscribers that selected that slice.' },
+    { cat: 'lib', name: 'React Query', what: 'A server-state library: fetching, cache, refetch and mutations.', how: 'Queries are keyed. The first fetch fills the cache; later mounts reuse it, background-refetch when stale, and invalidate after a mutation so the UI stays honest.' },
+    { cat: 'data', name: 'PostgreSQL', what: 'A relational database with real transactions and strong constraints.', how: 'Clients speak SQL over a connection. ACID transactions, indexes and foreign keys keep money and inventory consistent even under concurrent writes.' },
+    { cat: 'data', name: 'REST APIs', what: 'A style of HTTP APIs: resources, verbs, status codes and JSON.', how: 'The client GETs or POSTs a URL. The server authenticates, validates, talks to the DB, then returns a status and a body. Caching and idempotency live in the HTTP contract.' },
+    { cat: 'test', name: 'Jest + Testing Library', what: 'Unit and component tests that exercise the UI like a user.', how: 'Jest runs files in Node (or jsdom). Testing Library queries by role and text, fires events, and asserts what appears — not implementation details.' },
+    { cat: 'test', name: 'Vitest', what: 'A Vite-native test runner with a Jest-like API.', how: 'It reuses Vite’s transform pipeline, so tests start fast and share the same aliases and TS config as the app.' },
+    { cat: 'test', name: 'Playwright', what: 'End-to-end tests in real Chromium, Firefox and WebKit.', how: 'A script opens a browser, navigates, clicks and waits for network or DOM. Traces and screenshots show exactly where a long flow broke.' },
+    { cat: 'test', name: 'Cypress', what: 'An in-browser E2E runner popular for fast local UI checks.', how: 'Tests run in the same browser as the app. You see each command live; time-travel debugging replays the DOM at every step.' },
+    { cat: 'tool', name: 'Docker', what: 'Package an app and its OS deps into a portable image.', how: 'A Dockerfile builds layers. Containers share the host kernel but isolate filesystems and ports, so laptop, CI and production look the same.' },
+    { cat: 'tool', name: 'GitHub Actions', what: 'CI/CD workflows triggered by git events.', how: 'A YAML file defines jobs on runners: install, lint, test, build, deploy. Every push gets the same checklist before release.' },
+    { cat: 'tool', name: 'Vite / Webpack', what: 'Bundlers that turn modules into assets the browser can load.', how: 'They resolve imports, transpile TS/JSX, split chunks and serve HMR in dev. Vite leans on native ES modules for a fast cold start.' },
+  ];
+  const kitCats = [
+    ['all', 'All'],
+    ['lang', 'Languages'],
+    ['fw', 'Frameworks'],
+    ['lib', 'Libraries'],
+    ['data', 'Data & APIs'],
+    ['test', 'Testing'],
+    ['tool', 'Tools'],
+  ];
+  const kitTabs = document.getElementById('kit-tabs');
+  const kitGrid = document.getElementById('kit-grid');
+  const renderKit = (cat) => {
+    const list = cat === 'all' ? kitItems : kitItems.filter((k) => k.cat === cat);
+    kitGrid.innerHTML = list.map((k) =>
+      '<article class="kit" data-cat="' + k.cat + '">'
+      + '<span class="tag"><i></i>' + esc(kitCats.find((c) => c[0] === k.cat)[1]) + '</span>'
+      + '<h3>' + esc(k.name) + '</h3>'
+      + '<p class="what"><b>What it is.</b> ' + esc(k.what) + '</p>'
+      + '<p class="how"><b>How it works.</b> ' + esc(k.how) + '</p>'
+      + '</article>'
+    ).join('');
+  };
+  kitTabs.innerHTML = kitCats.map(([id, label], i) =>
+    '<button type="button" role="tab" aria-selected="' + (i === 0) + '" data-cat="' + id + '">' + label + '</button>'
+  ).join('');
+  kitTabs.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    kitTabs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    renderKit(b.dataset.cat);
+  });
+  renderKit('all');
+
+  /* ---------- Interview accordion ---------- */
+  const interviews = [
+    {
+      topic: 'React',
+      q: 'What is the virtual DOM, and why does React use it?',
+      a: [
+        'The virtual DOM is a light JavaScript tree that mirrors the UI. When state changes, React builds a new tree, diffs it against the previous one, and applies the smallest set of DOM updates.',
+        'That batching and diffing is cheaper than rewriting the real DOM by hand on every change, and it keeps component code declarative: you describe the next UI, React figures out the patch.',
+      ],
+    },
+    {
+      topic: 'React',
+      q: 'useEffect vs useLayoutEffect — when do you reach for each?',
+      a: [
+        'useEffect runs after paint. I use it for data fetching, subscriptions and anything that should not block the user seeing the screen.',
+        'useLayoutEffect runs after DOM mutations but before the browser paints. I only use it when I must measure layout or sync the DOM to avoid a visible flicker — otherwise it slows first paint.',
+      ],
+    },
+    {
+      topic: 'TypeScript',
+      q: 'How does TypeScript help in a large React or Django-facing codebase?',
+      a: [
+        'Types document contracts between components and APIs. Refactors stop being guesswork: rename a field and the compiler lists every call site.',
+        'I model API responses as types (or generate them), keep props strict, and prefer unknown over any at boundaries so bad data fails at compile time or a single parse step — not deep in a render.',
+      ],
+    },
+    {
+      topic: 'Next.js',
+      q: 'SSR, SSG and client rendering — how do you choose?',
+      a: [
+        'SSG for pages that rarely change and need great SEO and TTFB. SSR when the HTML depends on the request (auth, personalization) but still wants a fast first paint. Client rendering for dense interactive dashboards where the shell is enough.',
+        'In App Router terms: Server Components by default for data and layout; Client Components only where you need hooks, browser APIs or rich interaction.',
+      ],
+    },
+    {
+      topic: 'Vue',
+      q: 'You rebuilt a long-lived SaaS app in Vue 3. What actually changed under the hood?',
+      a: [
+        'Vue 3’s Proxy-based reactivity tracks dependencies more precisely than Vue 2’s Object.defineProperty approach, which helps large forms and nested state.',
+        'Composition API lets you group logic by concern instead of scattering it across options. With TypeScript, that made the SkyRoom rewrite easier to navigate than the old Options API monolith.',
+      ],
+    },
+    {
+      topic: 'State',
+      q: 'Redux, Zustand or React Query — how do you pick?',
+      a: [
+        'Server data (lists, details, mutations) goes in React Query: cache keys, stale time and invalidation beat hand-rolled useEffect fetches.',
+        'Client UI state (modals, wizard steps, filters that are not the source of truth) goes in Zustand for small apps, Redux when many screens share complex workflows and the team wants time-travel debugging.',
+        'I avoid duplicating the same entity in both a global store and the query cache.',
+      ],
+    },
+    {
+      topic: 'Django',
+      q: 'Why Django for an ERP instead of a thin Node API?',
+      a: [
+        'ERPs live or die on correctness: auth, permissions, migrations, admin and an ORM with transactions out of the box. Django ships that so the team spends time on domain rules, not scaffolding.',
+        'PostgreSQL plus Django’s transaction.atomic keeps stock and money moves consistent. Node/Express is great for lighter APIs and real-time; for dense business systems I still start with Django.',
+      ],
+    },
+    {
+      topic: 'PostgreSQL',
+      q: 'How do you keep concurrent writes from corrupting inventory or balances?',
+      a: [
+        'Wrap related updates in a transaction. Use constraints (unique, foreign key, check) so invalid states cannot be stored even if application code slips.',
+        'For contended rows, select for update or use careful upserts. Indexes match the real query patterns; I explain slow queries rather than guessing.',
+      ],
+    },
+    {
+      topic: 'Testing',
+      q: 'What does your test pyramid look like on a full-stack product?',
+      a: [
+        'Fast unit and component tests (Jest/Vitest + Testing Library) for logic and UI states. A thinner layer of Playwright (or Cypress) for the money paths: login, create order, pay, report.',
+        'CI runs lint and unit tests on every push; E2E on main or before release. I test behaviour users see, not private method names.',
+      ],
+    },
+    {
+      topic: 'Architecture',
+      q: 'Walk me through how you take a product from sketch to release.',
+      a: [
+        'Sketch the screens and the data. Agree on the domain model and API shapes. Build the front end against those contracts (React/Next/Vue), the back end with Django or Express, and wire PostgreSQL early.',
+        'Add tests around the risky flows, containerize with Docker, and put GitHub Actions on the repo so every push proves the build still works before anyone calls it shipped.',
+      ],
+    },
+    {
+      topic: 'Performance',
+      q: 'A React dashboard feels slow. Where do you look first?',
+      a: [
+        'Measure: React Profiler, network waterfall, and Lighthouse. Often it is over-fetching, missing list virtualization, or a parent re-rendering a huge tree.',
+        'Then: split code, memoize only the hot leaves, move server state into React Query, paginate or virtualize tables, and push heavy work off the main thread or to the server.',
+      ],
+    },
+    {
+      topic: 'Leadership',
+      q: 'How do you mentor juniors without slowing the release train?',
+      a: [
+        'Pair on the first ticket in a new area, leave review comments that teach the why, and write the docs that cut onboarding — at SkyRoom that saved about three weeks.',
+        'Give them a vertical slice they can finish, not a vague research spike. Clear acceptance criteria beat heroics.',
+      ],
+    },
+  ];
+  const acc = document.getElementById('acc');
+  acc.innerHTML = interviews.map((item, i) =>
+    '<details' + (i === 0 ? ' open' : '') + '>'
+    + '<summary><span><span class="topic">' + esc(item.topic) + '</span><span class="q">' + esc(item.q) + '</span></span><span class="plus" aria-hidden="true">+</span></summary>'
+    + '<div class="ans">' + item.a.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>'
+    + '</details>'
+  ).join('');
 
   /* ---------- Bug Patrol ---------- */
   const cv = document.getElementById('game');
